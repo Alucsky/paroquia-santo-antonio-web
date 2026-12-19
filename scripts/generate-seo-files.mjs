@@ -52,10 +52,14 @@ ${urls.join("\n")}
 `;
 
 // Cloudflare builds set NEXT_PUBLIC_DEPLOY_ENV (development, staging or
-// production). Vercel builds set VERCEL_ENV. Only production is indexed.
+// production). Vercel builds set VERCEL_ENV. Only production is indexed, and
+// not even production while NEXT_PUBLIC_ALLOW_INDEXING is "false" (site
+// still on workers.dev, without a domain of its own).
 const deployEnv =
   process.env.NEXT_PUBLIC_DEPLOY_ENV ?? process.env.VERCEL_ENV ?? "production";
-const isProduction = deployEnv === "production";
+const isProduction =
+  deployEnv === "production" &&
+  process.env.NEXT_PUBLIC_ALLOW_INDEXING !== "false";
 const robots = isProduction
   ? `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\nHost: ${siteUrl}\n`
   : "User-agent: *\nDisallow: /\n";

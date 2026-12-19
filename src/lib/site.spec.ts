@@ -10,4 +10,9 @@ describe("isIndexableEnvironment", () => {
     expect(isIndexableEnvironment("development")).toBe(false);
     expect(isIndexableEnvironment("staging")).toBe(false);
   });
+
+  it("should not be able to index production while indexing is switched off", () => {
+    expect(isIndexableEnvironment("production", "false")).toBe(false);
+    expect(isIndexableEnvironment("production", "true")).toBe(true);
+  });
 });
