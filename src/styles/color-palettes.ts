@@ -1,18 +1,35 @@
+// Rubric red: the ink of the instructions printed in missals, close to the
+// red roof of the Matriz. Kept under the old "terracotta" name.
 export const terracotta = {
-  50: "#fcf4f1",
-  100: "#f8e5df",
-  200: "#f0c8bb",
-  300: "#e4a28f",
-  400: "#d4735a",
-  500: "#c05238",
-  600: "#a63d29",
-  700: "#8a3123",
-  800: "#722b21",
-  900: "#5f2820",
-  950: "#33120d",
+  50: "#fbf1ef",
+  100: "#f6dfdb",
+  200: "#edbdb5",
+  300: "#e09387",
+  400: "#cf6253",
+  500: "#bb3e2f",
+  600: "#a32a1e",
+  700: "#86231a",
+  800: "#6e2019",
+  900: "#5a1e19",
+  950: "#300d0a",
 };
 
-export const parchment = "#fbf6ea";
+// Green of Ordinary Time, used to mark what is happening today.
+export const liturgy = {
+  50: "#f1f6f1",
+  100: "#dde9de",
+  200: "#bcd3bf",
+  300: "#93b698",
+  400: "#689472",
+  500: "#497754",
+  600: "#375e42",
+  700: "#2d4c36",
+  800: "#253d2d",
+  900: "#1f3326",
+  950: "#0f1c14",
+};
+
+export const parchment = "#f7f3e8";
 
 export const gold = {
   50: "#fbf7ec",
@@ -29,9 +46,9 @@ export const gold = {
 };
 
 export const umber = {
-  50: "#faf7f2",
-  100: "#f3ede4",
-  200: "#e6dccd",
+  50: "#f5f3ee",
+  100: "#eceae3",
+  200: "#dcd8cd",
   300: "#d4c4ab",
   400: "#b9a283",
   500: "#9a8064",

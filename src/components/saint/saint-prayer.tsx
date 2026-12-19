@@ -107,8 +107,6 @@ export function SaintPrayer() {
                   </Box>
                   <Text
                     textStyle="eyebrow"
-                    fontSize="2xs"
-                    letterSpacing="0.2em"
                     color="ink.subtle"
                     textAlign="center"
                   >
@@ -121,13 +119,8 @@ export function SaintPrayer() {
                   align={{ base: "center", md: "start" }}
                   textAlign={{ base: "center", md: "left" }}
                 >
-                  <Text
-                    textStyle="eyebrow"
-                    fontSize="2xs"
-                    letterSpacing="0.2em"
-                    color="brand.fg"
-                  >
-                    — {t("prayer.eyebrow")} —
+                  <Text textStyle="eyebrow" color="brand.fg">
+                    {t("prayer.eyebrow")}
                   </Text>
                   <Heading
                     as="h2"

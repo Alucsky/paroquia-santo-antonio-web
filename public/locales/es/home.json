@@ -3,40 +3,59 @@
     "description": "Parroquia San Antonio de Padua, en Dois Vizinhos (Brasil): horarios de misa, sacramentos, comunidades, pastorales y la historia de nuestro patrono."
   },
   "hero": {
-    "eyebrow": "Dois Vizinhos · Paraná · desde {{year}}",
-    "titleLead": "Parroquia San Antonio",
-    "titleHighlight": "de Padua",
-    "lead": "Una comunidad de fe que celebra, acoge y sirve. Aquí encuentras los horarios de misa, los sacramentos y el camino para formar parte.",
-    "primaryAction": "Ver horarios de misa",
+    "eyebrow": "Dois Vizinhos, Paraná, Brasil. Parroquia desde {{year}}.",
+    "title": "Parroquia San Antonio de Padua",
+    "lead": "La iglesia Matriz está en el centro de Dois Vizinhos. Aquí están los horarios de misa, los documentos para bautismo y matrimonio y el contacto de la secretaría.",
+    "primaryAction": "Hablar con la secretaría",
     "secondaryAction": "Cómo llegar"
   },
-  "marquee": [
-    "San Antonio, ruega por nosotros",
-    "Fe que acoge",
-    "Comunidad que sirve",
-    "Palabra que transforma",
-    "Desde 1959 en Dois Vizinhos"
-  ],
+  "mural": {
+    "agendaTitle": "Próximas fechas",
+    "agendaLead": "Fechas que se repiten cada mes y los días del patrono, siempre en la iglesia Matriz.",
+    "agendaAction": "Ver todos los horarios",
+    "agenda": {
+      "sacred-heart-mass": {
+        "title": "Misa del Sagrado Corazón de Jesús",
+        "note": "Primer viernes del mes, en la Matriz."
+      },
+      "eucharistic-adoration": {
+        "title": "Adoración al Santísimo",
+        "note": "Empieza a esa hora y sigue todo el día."
+      },
+      "baptism": {
+        "title": "Bautismos",
+        "note": "Cuarto sábado del mes, en la Matriz."
+      },
+      "trezena": {
+        "title": "Trecena de San Antonio",
+        "note": "Trece días de oración, hasta la fiesta del patrono."
+      },
+      "patron-feast": {
+        "title": "Fiesta de San Antonio",
+        "note": "Día del patrono, con la kermés de la comunidad."
+      }
+    }
+  },
   "quickActions": {
-    "eyebrow": "Lo que buscas",
-    "title": "Todo lo que necesitas, a un toque.",
-    "lead": "Los temas más consultados en la secretaría, organizados para que los resuelvas rápido desde el celular.",
+    "eyebrow": "Secretaría",
+    "title": "Lo que más se resuelve en la secretaría",
+    "lead": "Horarios de misa, bautismo, matrimonio y el WhatsApp de quien atiende.",
     "items": {
       "schedule": {
         "title": "Horarios de misa",
         "description": "Misas de la semana, celebraciones del mes y adoración al Santísimo."
       },
       "baptism": {
-        "title": "Bautizo",
+        "title": "Bautismo",
         "description": "Fechas, preparación y la lista de documentos para padres y padrinos."
       },
       "wedding": {
-        "title": "Boda",
+        "title": "Matrimonio",
         "description": "Horarios de las celebraciones, plazos y documentos de los novios."
       },
       "secretary": {
         "title": "Secretaría",
-        "description": "Habla directamente con la secretaría parroquial por WhatsApp."
+        "description": "Habla con la secretaría parroquial por WhatsApp."
       }
     },
     "open": "Ver más",
@@ -44,44 +63,57 @@
   },
   "patron": {
     "eyebrow": "Nuestro patrono",
-    "title": "San Antonio de Padua, el santo de todo el mundo.",
-    "lead": "Predicador incansable, doctor de la Iglesia y amigo de los pobres. Llegó a Dois Vizinhos con los primeros pobladores y aún hoy da nombre y alma a nuestra parroquia.",
+    "title": "San Antonio de Padua, patrono de la parroquia.",
+    "lead": "Fraile franciscano, predicador y doctor de la Iglesia. Su fiesta es el 13 de junio, después de los trece días de la trecena.",
     "quote": "Que callen las palabras y hablen las obras.",
     "quoteSource": "San Antonio, Sermones",
     "action": "Conocer su historia",
     "imageAlt": "Pintura de San Antonio de Padua arrodillado, con hábito franciscano, mirando al Niño Jesús que aparece en la luz"
   },
-  "weekly": {
-    "eyebrow": "Semana en la Matriz",
-    "title": "Horarios de misa",
-    "lead": "Celebraciones fijas de la iglesia Matriz. En feriados y fiestas los horarios pueden cambiar — sigue los avisos."
+  "history": {
+    "eyebrow": "Nuestra historia",
+    "title": "La capilla de la plaza se hizo parroquia en 1959.",
+    "lead": "Los primeros devotos de San Antonio llegaron en 1956, cuando Dois Vizinhos todavía era una aldea. Tres años después, la capilla de la antigua Plaza Ademar da Costa Machado, hoy Plaza Ari Jaime Muller, fue elevada a parroquia.",
+    "milestones": [
+      {
+        "year": "1956",
+        "text": "Llegan los primeros devotos de San Antonio."
+      },
+      {
+        "year": "1959",
+        "text": "La capilla de la plaza es elevada a Parroquia San Antonio de Padua."
+      },
+      {
+        "year": "1949 a 1999",
+        "text": "El campo y los barrios de la ciudad reciben a sus patronos y forman las comunidades de la parroquia."
+      }
+    ],
+    "source": "Fuente: libro “História dos 40 anos da Paróquia Santo Antônio de Pádua”, de Valdir Luiz Pagnoncelli.",
+    "action": "Leer la historia de la parroquia",
+    "imageAlt": "Altar de la iglesia Matriz preparado para la celebración",
+    "feastAlt": "Misa en la escalinata de la Matriz durante la fiesta de San Antonio"
   },
   "community": {
-    "eyebrow": "Iglesia viva",
-    "title": "Una parroquia hecha de muchas comunidades.",
-    "lead": "Desde el campo hasta los barrios de la ciudad, cada comunidad acogió a su patrono y mantiene viva la fe. Las pastorales y movimientos llevan esa fe a la vida diaria.",
-    "communitiesAction": "Conocer las comunidades",
-    "ministriesAction": "Ver pastorales",
-    "stats": {
-      "communities": {
-        "title": "Comunidades rurales",
-        "description": "Capillas en el interior de Dois Vizinhos."
-      },
-      "neighborhoods": {
-        "title": "Barrios de la ciudad",
-        "description": "Comunidades urbanas con patrono y vida propia."
-      },
-      "ministries": {
-        "title": "Pastorales y movimientos",
-        "description": "Grupos que sirven en la liturgia, la formación y la caridad."
-      }
+    "eyebrow": "Comunidades y capillas",
+    "title": "{{count}} comunidades y barrios, cada uno con su patrono.",
+    "lead": "Son {{communities}} comunidades en el campo y {{neighborhoods}} barrios en la ciudad. En la página de cada una están el patrono, el año en que llegó y las familias que lo acogieron.",
+    "kinds": {
+      "community": "En el campo",
+      "neighborhood": "En la ciudad"
     },
-    "more": "+ {{count}} comunidades"
+    "yearNote": "El año es el de la llegada del patrono a la comunidad.",
+    "communitiesAction": "Conocer las comunidades",
+    "ministriesAction": "Ver las pastorales"
+  },
+  "ministries": {
+    "eyebrow": "Pastorales y grupos",
+    "title": "{{count}} pastorales, movimientos y grupos.",
+    "lead": "Quien quiera participar en alguno puede hablar con la secretaría."
   },
   "gallery": {
-    "eyebrow": "Vida parroquial",
-    "title": "Momentos que cuentan nuestra historia.",
-    "lead": "Celebraciones, sacramentos y encuentros que reúnen a la comunidad a lo largo del año.",
+    "eyebrow": "Galería",
+    "title": "Fotos de la vida de la parroquia",
+    "lead": "Bautismos, confirmaciones, la fiesta del patrono y los encuentros de las pastorales.",
     "items": {
       "choir": "Coro reunido ante el altar de la Matriz",
       "baptism": "Celebración de bautismo",
@@ -89,6 +121,19 @@
       "confirmation": "Celebración de la Confirmación",
       "missionaryChildhood": "Encuentro de la Infancia y Adolescencia Misionera",
       "ministers": "Ministros reunidos en formación"
+    }
+  },
+  "contact": {
+    "eyebrow": "Contacto",
+    "title": "Habla con la secretaría",
+    "lead": "WhatsApp es el camino más rápido. La secretaría también atiende por teléfono, por correo y en persona, en la Matriz.",
+    "action": "Escribir por WhatsApp {{number}}",
+    "channels": {
+      "whatsapp": "WhatsApp de la secretaría",
+      "phone": "Teléfono",
+      "catechesis": "WhatsApp de la catequesis",
+      "email": "Correo",
+      "instagram": "Instagram"
     }
   }
 }

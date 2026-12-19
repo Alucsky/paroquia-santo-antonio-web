@@ -3,7 +3,7 @@ import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
 import { usePublicPath } from "@/hooks/use-public-path";
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES, toIntlLocale } from "@/lib/i18n";
-import { GOOGLE_SITE_VERIFICATION, SITE_URL } from "@/lib/site";
+import { GOOGLE_SITE_VERIFICATION, IS_INDEXABLE, SITE_URL } from "@/lib/site";
 
 type Props = {
   title?: string;
@@ -17,6 +17,11 @@ export function localizedUrl(locale: string, path: string): string {
   const prefix = locale === DEFAULT_LOCALE ? "" : `/${locale}`;
   const suffix = path === "/" ? "" : path;
   return `${SITE_URL}${prefix}${suffix}`;
+}
+
+export function robotsContent(noIndex: boolean, indexable = IS_INDEXABLE) {
+  if (!indexable) return "noindex, nofollow";
+  return noIndex ? "noindex, follow" : "index, follow, max-image-preview:large";
 }
 
 export function Seo({
@@ -38,12 +43,7 @@ export function Seo({
     <Head>
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
-      <meta
-        name="robots"
-        content={
-          noIndex ? "noindex, follow" : "index, follow, max-image-preview:large"
-        }
-      />
+      <meta name="robots" content={robotsContent(noIndex)} />
       {GOOGLE_SITE_VERIFICATION ? (
         <meta
           name="google-site-verification"

@@ -28,7 +28,7 @@ export const communities: Community[] = [
   },
   {
     slug: "sao-judas-tadeu-jacutinga",
-    name: "São Judas Tadeu – Jacutinga",
+    name: "São Judas Tadeu, Jacutinga",
     kind: "community",
     arrival: { year: 1961, precision: "year" },
     families: "Sarturi, Martins Moreira, Matachinski e Dalbosco",

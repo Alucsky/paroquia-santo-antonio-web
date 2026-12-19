@@ -1,7 +1,7 @@
 {
   "brand": {
     "name": "Santo Antônio",
-    "place": "Dois Vizinhos · PR",
+    "place": "Dois Vizinhos, PR",
     "fullName": "Saint Anthony of Padua Parish",
     "homeLabel": "Saint Anthony of Padua Parish, home page"
   },
@@ -87,17 +87,20 @@
     "noMass": "No Mass at the main church"
   },
   "officeHours": {
+    "dayRange": "{{from}} to {{to}}",
+    "timeRange": "{{from}} to {{to}}",
     "secretary": "Parish office",
     "priests": "Meet the priests",
     "morning": "Morning",
     "afternoon": "Afternoon"
   },
   "visit": {
-    "eyebrow": "Come visit",
-    "title": "The main church sits in the heart of Dois Vizinhos. Our doors are open to you.",
+    "eyebrow": "Getting here",
+    "title": "The main church is in downtown Dois Vizinhos.",
     "googleMaps": "Open in Google Maps",
     "waze": "Go with Waze",
-    "call": "Call"
+    "call": "Call",
+    "mapTitle": "Map showing where the main church is"
   },
   "notFound": {
     "title": "Page not found",
@@ -107,5 +110,10 @@
   "serverError": {
     "title": "Something went wrong",
     "description": "We had a problem opening this page. Please try again in a moment."
+  },
+  "board": {
+    "title": "Next Mass",
+    "where": "{{title}}, at the main church.",
+    "action": "See all Mass times"
   }
 }

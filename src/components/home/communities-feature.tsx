@@ -4,145 +4,135 @@ import {
   Container,
   Flex,
   Grid,
-  Link,
-  Stack,
+  Heading,
   Text,
-  Wrap,
 } from "@chakra-ui/react";
 import NextLink from "next/link";
 import { useTranslation } from "next-i18next";
-import { LuArrowRight } from "react-icons/lu";
 import { Reveal } from "@/components/shared/reveal";
-import { SectionHeading } from "@/components/shared/section-heading";
-import { communities } from "@/content/communities";
-import { ministries } from "@/content/ministries";
+import { type CommunityKind, communities } from "@/content/communities";
+import { type MinistryGroup, ministries } from "@/content/ministries";
 import { routes } from "@/content/routes";
 
+const KINDS: CommunityKind[] = ["community", "neighborhood"];
+
+function byKind(kind: CommunityKind) {
+  return communities.filter((item) => item.kind === kind);
+}
+
+// The whole parish on one sheet: every community and every pastoral group by
+// name, set as a printed roll instead of cards.
 export function CommunitiesFeature() {
   const { t } = useTranslation("home");
-
-  const stats = [
-    {
-      key: "communities",
-      value: communities.filter((item) => item.kind === "community").length,
-      href: routes.communities,
-    },
-    {
-      key: "neighborhoods",
-      value: communities.filter((item) => item.kind === "neighborhood").length,
-      href: routes.communities,
-    },
-    { key: "ministries", value: ministries.length, href: routes.ministries },
-  ];
+  const groups = [...new Set(ministries.map((item) => item.group))];
 
   return (
     <Box
       as="section"
       py={{ base: "16", md: "28" }}
+      bg="paper.subtle"
       data-testid="communities-feature"
     >
       <Container maxW="page" px={{ base: "5", md: "8" }}>
         <Grid
           templateColumns={{ base: "1fr", lg: "1fr 1fr" }}
-          gap={{ base: "10", lg: "20" }}
+          gap={{ base: "16", lg: "20" }}
           alignItems="start"
         >
           <Reveal>
-            <SectionHeading
-              eyebrow={t("community.eyebrow")}
-              title={t("community.title")}
-              lead={t("community.lead")}
-            />
-            <Flex gap="3" mt="8" wrap="wrap">
-              <Button asChild variant="ink">
-                <NextLink href={routes.communities}>
-                  {t("community.communitiesAction")}
-                  <LuArrowRight aria-hidden="true" />
-                </NextLink>
-              </Button>
-              <Button asChild variant="outline">
-                <NextLink href={routes.ministries}>
-                  {t("community.ministriesAction")}
-                </NextLink>
-              </Button>
-            </Flex>
-          </Reveal>
-          <Stack gap="0">
-            {stats.map((stat, index) => (
-              <Reveal key={stat.key} delay={index}>
-                <Link
-                  asChild
-                  display="flex"
-                  alignItems="baseline"
-                  gap={{ base: "5", md: "8" }}
-                  py={{ base: "5", md: "7" }}
-                  borderTopWidth="1px"
-                  borderBottomWidth={index === stats.length - 1 ? "1px" : "0"}
-                  borderColor="line.strong"
-                  role="group"
-                  data-testid="communities-feature-stat"
-                  _hover={{ textDecoration: "none" }}
-                >
-                  <NextLink href={stat.href}>
-                    <Text
-                      fontFamily="heading"
-                      fontSize={{ base: "6xl", md: "8xl" }}
-                      fontWeight="500"
-                      lineHeight="0.9"
-                      letterSpacing="-0.05em"
-                      color="brand.solid"
-                      minW={{ base: "20", md: "32" }}
-                    >
-                      {stat.value}
-                    </Text>
-                    <Box flex="1">
-                      <Text
-                        fontFamily="heading"
-                        fontSize={{ base: "xl", md: "2xl" }}
-                        fontWeight="600"
-                        letterSpacing="-0.02em"
-                        _groupHover={{ color: "brand.fg" }}
-                      >
-                        {t(`community.stats.${stat.key}.title`)}
-                      </Text>
-                      <Text fontSize="sm" color="ink.muted">
-                        {t(`community.stats.${stat.key}.description`)}
-                      </Text>
-                    </Box>
-                  </NextLink>
-                </Link>
-              </Reveal>
-            ))}
-            <Reveal delay={3}>
-              <Wrap gap="2" mt="6">
-                {communities.slice(0, 9).map((community) => (
-                  <Box
-                    key={community.slug}
-                    px="3"
-                    py="1.5"
-                    rounded="full"
-                    bg="paper.subtle"
-                    fontSize="xs"
-                    fontWeight="600"
-                    color="ink.muted"
-                  >
-                    {community.name}
-                  </Box>
-                ))}
-                <Box
-                  px="3"
-                  py="1.5"
-                  rounded="full"
-                  bg="brand.subtle"
-                  fontSize="xs"
-                  fontWeight="700"
-                  color="brand.fg"
-                >
-                  {t("community.more", { count: communities.length - 9 })}
+            <Text textStyle="eyebrow" color="brand.fg" mb="3">
+              {t("community.eyebrow")}
+            </Text>
+            <Heading
+              as="h2"
+              textStyle="display"
+              fontSize={{ base: "3xl", md: "5xl" }}
+              textWrap="balance"
+            >
+              {t("community.title", { count: communities.length })}
+            </Heading>
+            <Text
+              mt="5"
+              fontSize={{ base: "md", md: "lg" }}
+              color="ink.muted"
+              maxW="prose"
+            >
+              {t("community.lead", {
+                communities: byKind("community").length,
+                neighborhoods: byKind("neighborhood").length,
+              })}
+            </Text>
+            {KINDS.map((kind) => (
+              <Box key={kind} mt="8">
+                <Text as="h3" className="roll__heading">
+                  {t(`community.kinds.${kind}`)}
+                </Text>
+                <Box as="ul" className="roll roll--columns">
+                  {byKind(kind).map((community) => (
+                    <li key={community.slug} data-testid="community-roll-item">
+                      <span>{community.name}</span>
+                      {community.arrival ? (
+                        <span className="roll__year">
+                          {community.arrival.year}
+                        </span>
+                      ) : null}
+                    </li>
+                  ))}
                 </Box>
-              </Wrap>
-            </Reveal>
-          </Stack>
+              </Box>
+            ))}
+            <Text mt="4" fontSize="sm" color="ink.subtle" fontStyle="italic">
+              {t("community.yearNote")}
+            </Text>
+            <Button asChild variant="ink" mt="8">
+              <NextLink href={routes.communities}>
+                {t("community.communitiesAction")}
+              </NextLink>
+            </Button>
+          </Reveal>
+
+          <Reveal delay={1}>
+            <Text textStyle="eyebrow" color="brand.fg" mb="3">
+              {t("ministries.eyebrow")}
+            </Text>
+            <Heading
+              as="h2"
+              textStyle="display"
+              fontSize={{ base: "3xl", md: "5xl" }}
+              textWrap="balance"
+            >
+              {t("ministries.title", { count: ministries.length })}
+            </Heading>
+            <Text
+              mt="5"
+              fontSize={{ base: "md", md: "lg" }}
+              color="ink.muted"
+              maxW="prose"
+            >
+              {t("ministries.lead")}
+            </Text>
+            <Flex direction="column" gap="6" mt="8">
+              {groups.map((group: MinistryGroup) => (
+                <Box key={group} data-testid="ministry-roll-group">
+                  <Text as="h3" className="roll__heading">
+                    {t(`ministries:groups.${group}.title`)}
+                  </Text>
+                  <Text className="roll__line">
+                    {ministries
+                      .filter((item) => item.group === group)
+                      .map((item) => t(`ministries:items.${item.slug}.title`))
+                      .join(", ")}
+                    .
+                  </Text>
+                </Box>
+              ))}
+            </Flex>
+            <Button asChild variant="ink" mt="8">
+              <NextLink href={routes.ministries}>
+                {t("community.ministriesAction")}
+              </NextLink>
+            </Button>
+          </Reveal>
         </Grid>
       </Container>
     </Box>

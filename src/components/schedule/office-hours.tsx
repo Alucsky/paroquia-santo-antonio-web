@@ -9,18 +9,18 @@ import { formatTime, formatWeekday } from "@/utils/upcoming-celebrations";
 
 type Period = { from: string; to: string };
 
-function formatWeekdayRange(
-  weekdays: readonly number[],
-  locale: string,
-): string {
-  if (weekdays.length === 1) return formatWeekday(weekdays[0], locale);
-  return `${formatWeekday(weekdays[0], locale)} – ${formatWeekday(weekdays[weekdays.length - 1], locale)}`;
-}
-
 export function OfficeHours() {
   const { t } = useTranslation("common");
   const { locale } = useRouter();
   const intlLocale = toIntlLocale(locale);
+
+  const formatWeekdayRange = (weekdays: readonly number[]) =>
+    weekdays.length === 1
+      ? formatWeekday(weekdays[0], intlLocale)
+      : t("officeHours.dayRange", {
+          from: formatWeekday(weekdays[0], intlLocale),
+          to: formatWeekday(weekdays[weekdays.length - 1], intlLocale),
+        });
 
   const blocks = [
     { key: "secretary", icon: LuBriefcase, data: officeHours.secretary },
@@ -38,7 +38,7 @@ export function OfficeHours() {
           index={index}
           key={key}
           icon={icon}
-          eyebrow={formatWeekdayRange(data.weekdays, intlLocale)}
+          eyebrow={formatWeekdayRange(data.weekdays)}
           title={t(`officeHours.${key}`)}
         >
           <Stack gap="2">
@@ -59,8 +59,10 @@ export function OfficeHours() {
                   )}
                 </Text>
                 <Text fontWeight="700" fontVariantNumeric="tabular-nums">
-                  {formatTime(period.from, intlLocale)} –{" "}
-                  {formatTime(period.to, intlLocale)}
+                  {t("officeHours.timeRange", {
+                    from: formatTime(period.from, intlLocale),
+                    to: formatTime(period.to, intlLocale),
+                  })}
                 </Text>
               </Box>
             ))}

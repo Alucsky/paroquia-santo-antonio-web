@@ -4,7 +4,7 @@ export default function Document() {
   return (
     <Html suppressHydrationWarning>
       <Head>
-        <meta name="theme-color" content="#faf7f2" />
+        <meta name="theme-color" content="#f5f3ee" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />

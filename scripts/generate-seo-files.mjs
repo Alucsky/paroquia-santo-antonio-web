@@ -51,12 +51,33 @@ ${urls.join("\n")}
 </urlset>
 `;
 
-const isProduction = (process.env.VERCEL_ENV ?? "production") === "production";
+// Cloudflare builds set NEXT_PUBLIC_DEPLOY_ENV (development, staging or
+// production). Vercel builds set VERCEL_ENV. Only production is indexed, and
+// not even production while NEXT_PUBLIC_ALLOW_INDEXING is "false" (site
+// still on workers.dev, without a domain of its own).
+const deployEnv =
+  process.env.NEXT_PUBLIC_DEPLOY_ENV ?? process.env.VERCEL_ENV ?? "production";
+const isProduction =
+  deployEnv === "production" &&
+  process.env.NEXT_PUBLIC_ALLOW_INDEXING !== "false";
 const robots = isProduction
   ? `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\nHost: ${siteUrl}\n`
   : "User-agent: *\nDisallow: /\n";
 
 fs.writeFileSync(path.join(publicDir, "sitemap.xml"), sitemap);
 fs.writeFileSync(path.join(publicDir, "robots.txt"), robots);
+
+// Cloudflare serves files from public/ and /_next/static without running the
+// Worker, so their headers come from this file instead of next.config.ts.
+const headers = [
+  "/_next/static/*",
+  "  Cache-Control: public, max-age=31536000, immutable",
+  "",
+  "/videos/*",
+  "  Cache-Control: public, max-age=3600, stale-while-revalidate=86400",
+  ...(isProduction ? [] : ["", "/*", "  X-Robots-Tag: noindex, nofollow"]),
+  "",
+].join("\n");
+fs.writeFileSync(path.join(publicDir, "_headers"), headers);
 
 console.log(`SEO files generated for ${siteUrl}: ${routes.length} routes × ${locales.length} locales`);

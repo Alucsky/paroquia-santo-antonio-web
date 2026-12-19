@@ -22,6 +22,7 @@ Proposta de uma nova versão do site da **Paróquia Santo Antônio de Pádua**, 
 - [Idiomas](#idiomas)
 - [SEO](#seo)
 - [Deploy na Vercel](#deploy-na-vercel)
+- [Ambientes na Cloudflare](#ambientes-na-cloudflare)
 - [Qualidade](#qualidade)
 - [Contribuindo](#contribuindo)
 - [Documentação](#documentação)
@@ -49,13 +50,13 @@ O site é **100% estático**: todas as páginas são geradas no build (SSG). Nã
 |---|---|
 | Framework | [Next.js 15](https://nextjs.org) com **Pages Router** e `getStaticProps` |
 | UI | [Chakra UI v3](https://chakra-ui.com) com tema e recipes próprios em `src/styles/` |
-| Tipografia | Fraunces (títulos) e Manrope (texto) via `next/font` |
+| Tipografia | Alegreya (títulos) e Alegreya Sans (texto) via `next/font` |
 | Ícones | [`react-icons/lu`](https://react-icons.github.io/react-icons/icons/lu/) |
 | i18n | `next-i18next` (pt, en, es) |
 | Testes | Vitest + Testing Library sobre `jsdom` |
 | Lint e formatação | [Biome](https://biomejs.dev) |
 | Hooks | Husky (`pre-commit` → lint, `pre-push` → testes + build) |
-| Hospedagem | Vercel |
+| Hospedagem | Vercel (produção atual) e Cloudflare Workers (development e staging) |
 
 ## Começando
 
@@ -155,13 +156,44 @@ Depois do primeiro deploy, cadastre o domínio no [Google Search Console](https:
 3. Em **Settings → Git**, deixe **Production Branch = `main`**. Só a `main` gera deploy: branches e PRs não geram preview ([ADR 0006](docs/adr/0006-deploy-somente-da-main.md)). Para revisar um PR, rode a branch localmente.
 4. Se a paróquia adotar o site, em **Settings → Domains** adicione o domínio dela e crie no registrador os registros que a Vercel mostrar (em geral `A 76.76.21.21` no domínio raiz e `CNAME cname.vercel-dns.com` no `www`).
 
+## Ambientes na Cloudflare
+
+O site também roda na Cloudflare Workers com [`@opennextjs/cloudflare`](https://opennext.js.org/cloudflare), em três ambientes ([ADR 0008](docs/adr/0008-tres-ambientes-na-cloudflare.md)):
+
+| Branch | Ambiente | Worker | Endereço |
+|---|---|---|---|
+| `develop` | development | `paroquia-santo-antonio-dev` | https://paroquia-santo-antonio-dev.samuelmolinari8.workers.dev |
+| `staging` | staging | `paroquia-santo-antonio-staging` | https://paroquia-santo-antonio-staging.samuelmolinari8.workers.dev |
+| `main` | production | `paroquia-santo-antonio` | ainda sem deploy |
+
+Development e staging não são indexados: `robots.txt` com `Disallow: /`, cabeçalho `X-Robots-Tag: noindex, nofollow` e metatag `robots`.
+
+| Comando | O que faz |
+|---|---|
+| `npm run cf:build -- <ambiente>` | Build do Next e do Worker para o ambiente |
+| `npm run cf:preview -- <ambiente>` | Build e servidor local no runtime da Cloudflare |
+| `npm run deploy:dev` | Build e deploy de development |
+| `npm run deploy:staging` | Build e deploy de staging |
+
+Os comandos usam o Wrangler já logado na máquina (`npx wrangler whoami`). Os nomes dos Workers e as variáveis de cada ambiente ficam em `wrangler.json`.
+
+**Produção está travada.** `npm run cf:deploy -- production` recusa rodar sem `ALLOW_PRODUCTION_DEPLOY=true`, e o job de produção do GitHub Actions só roda manualmente, a partir da `main`, com a variável de repositório `PRODUCTION_DEPLOY_ENABLED` em `true`.
+
+### Próximo passo: deploy pelo GitHub Actions
+
+O workflow `.github/workflows/deploy.yml` já publica `develop` e `staging` a cada push, mas depende de dois secrets que ainda não existem. Enquanto eles não forem criados, o passo de deploy é pulado e o deploy é feito pela máquina do mantenedor.
+
+1. No painel da Cloudflare, crie um token de API com o modelo "Edit Cloudflare Workers".
+2. No GitHub, em **Settings → Secrets and variables → Actions**, crie `CLOUDFLARE_API_TOKEN` (o token) e `CLOUDFLARE_ACCOUNT_ID` (o ID da conta).
+3. Para liberar a produção, crie a variável de repositório `PRODUCTION_DEPLOY_ENABLED` com valor `true` e rode o workflow **Deploy** manualmente na `main`.
+
 ## Qualidade
 
 | Barreira | Quando | O que roda |
 |---|---|---|
 | `pre-commit` | a cada commit | `npm run lint` |
 | `pre-push` | a cada push | `npm test && npm run build` |
-| GitHub Actions | em todo PR e push na `main` | lint, typecheck, testes e build |
+| GitHub Actions | em todo PR e push na `main`, `develop` e `staging` | lint, typecheck, testes e build |
 | Proteção da `main` | merge de PR | CI verde + aprovação do mantenedor |
 
 Os testes consultam o DOM por papel acessível (`getByRole`) e por `data-testid`, com traduções reais carregadas de `public/locales/pt`. Veja [docs/conventions/web-testing.md](docs/conventions/web-testing.md).

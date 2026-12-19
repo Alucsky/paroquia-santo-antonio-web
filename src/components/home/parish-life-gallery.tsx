@@ -21,7 +21,6 @@ export function ParishLifeGallery() {
     <Box
       as="section"
       py={{ base: "16", md: "28" }}
-      bg="paper.subtle"
       data-testid="parish-life-gallery"
     >
       <Container maxW="page" px={{ base: "5", md: "8" }}>
@@ -40,7 +39,7 @@ export function ParishLifeGallery() {
         >
           {parishLifeGallery.map((image, index) => (
             <GridItem key={image.key} {...layout[index]}>
-              <Reveal delay={index} h="full">
+              <Reveal variant="zoom" delay={index} h="full">
                 <Box
                   as="figure"
                   position="relative"
@@ -66,7 +65,7 @@ export function ParishLifeGallery() {
                     insetX="0"
                     bottom="0"
                     p={{ base: "2.5", md: "4" }}
-                    bg="linear-gradient(0deg, rgba(26,21,17,0.75), rgba(26,21,17,0))"
+                    bg="rgba(22,17,13,0.72)"
                     color="white"
                   >
                     <Text

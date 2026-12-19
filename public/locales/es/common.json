@@ -1,7 +1,7 @@
 {
   "brand": {
     "name": "Santo Antônio",
-    "place": "Dois Vizinhos · PR",
+    "place": "Dois Vizinhos, PR",
     "fullName": "Parroquia San Antonio de Padua",
     "homeLabel": "Parroquia San Antonio de Padua, página de inicio"
   },
@@ -87,17 +87,20 @@
     "noMass": "Sin misa en la Matriz"
   },
   "officeHours": {
+    "dayRange": "{{from}} a {{to}}",
+    "timeRange": "{{from}} a {{to}}",
     "secretary": "Secretaría parroquial",
     "priests": "Atención de los sacerdotes",
     "morning": "Mañana",
     "afternoon": "Tarde"
   },
   "visit": {
-    "eyebrow": "Ven a visitarnos",
-    "title": "La Matriz está en el corazón de Dois Vizinhos. Las puertas están abiertas para ti.",
+    "eyebrow": "Cómo llegar",
+    "title": "La Matriz está en el centro de Dois Vizinhos.",
     "googleMaps": "Abrir en Google Maps",
     "waze": "Ir con Waze",
-    "call": "Llamar"
+    "call": "Llamar",
+    "mapTitle": "Mapa con la ubicación de la iglesia Matriz"
   },
   "notFound": {
     "title": "Página no encontrada",
@@ -107,5 +110,10 @@
   "serverError": {
     "title": "Algo salió mal",
     "description": "Tuvimos un problema al abrir esta página. Inténtalo de nuevo en unos instantes."
+  },
+  "board": {
+    "title": "Próxima misa",
+    "where": "{{title}}, en la iglesia Matriz.",
+    "action": "Ver todos los horarios"
   }
 }
