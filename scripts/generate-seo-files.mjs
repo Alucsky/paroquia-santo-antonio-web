@@ -68,6 +68,9 @@ fs.writeFileSync(path.join(publicDir, "robots.txt"), robots);
 const headers = [
   "/_next/static/*",
   "  Cache-Control: public, max-age=31536000, immutable",
+  "",
+  "/videos/*",
+  "  Cache-Control: public, max-age=3600, stale-while-revalidate=86400",
   ...(isProduction ? [] : ["", "/*", "  X-Robots-Tag: noindex, nofollow"]),
   "",
 ].join("\n");

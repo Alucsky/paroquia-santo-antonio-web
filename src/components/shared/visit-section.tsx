@@ -14,8 +14,10 @@ import {
   LuNavigation,
   LuPhone,
 } from "react-icons/lu";
+import { BackgroundVideo } from "@/components/shared/background-video";
 import { Reveal } from "@/components/shared/reveal";
 import { parish } from "@/content/parish";
+import { backgroundVideos } from "@/content/videos";
 import {
   toMapsLink,
   toPhoneLink,
@@ -41,6 +43,16 @@ export function VisitSection() {
             position="relative"
             overflow="hidden"
           >
+            <BackgroundVideo
+              video={backgroundVideos.visit}
+              sizes="(min-width: 80em) 76rem, 100vw"
+            />
+            <Box
+              aria-hidden="true"
+              position="absolute"
+              inset="0"
+              bg="linear-gradient(100deg, rgba(122,38,22,0.94) 0%, rgba(122,38,22,0.82) 55%, rgba(60,20,12,0.7) 100%)"
+            />
             <Box
               aria-hidden="true"
               position="absolute"
