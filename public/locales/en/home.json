@@ -10,26 +10,9 @@
     "secondaryAction": "Get directions"
   },
   "mural": {
-    "noticesTitle": "Parish notices",
     "agendaTitle": "Coming dates",
-    "notices": [
-      {
-        "title": "Weddings",
-        "text": "Couples give their names at the parish office 60 days before the date. Weddings are on Saturdays at 5:00 PM and 8:00 PM."
-      },
-      {
-        "title": "Baptisms",
-        "text": "Baptisms are on the fourth Saturday of each month at 9:00 AM, in the main church. Parents and godparents attend the preparation meetings first."
-      },
-      {
-        "title": "Holidays and feast days",
-        "text": "On holidays and feast days Mass times may change. The notices of the week are posted on Instagram {{instagram}}."
-      },
-      {
-        "title": "Catechesis",
-        "text": "Enrollment and information about First Communion and Confirmation on the catechesis WhatsApp, {{catechesis}}."
-      }
-    ],
+    "agendaLead": "Dates that repeat every month and the days of the patron saint, always at the main church.",
+    "agendaAction": "See all Mass times",
     "agenda": {
       "sacred-heart-mass": {
         "title": "Mass of the Sacred Heart of Jesus",
