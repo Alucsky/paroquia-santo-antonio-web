@@ -12,7 +12,7 @@ describe("IntroCurtain", () => {
     const curtain = screen.getByTestId("intro-curtain");
     expect(curtain).toHaveAttribute("aria-hidden", "true");
     expect(curtain).toHaveTextContent("Santo Antônio");
-    expect(curtain).toHaveTextContent("Dois Vizinhos · PR");
+    expect(curtain).toHaveTextContent("Dois Vizinhos, PR");
   });
 });
 

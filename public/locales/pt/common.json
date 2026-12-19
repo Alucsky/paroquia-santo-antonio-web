@@ -1,7 +1,7 @@
 {
   "brand": {
     "name": "Santo Antônio",
-    "place": "Dois Vizinhos · PR",
+    "place": "Dois Vizinhos, PR",
     "fullName": "Paróquia Santo Antônio de Pádua",
     "homeLabel": "Paróquia Santo Antônio de Pádua, página inicial"
   },
@@ -95,11 +95,12 @@
     "afternoon": "Tarde"
   },
   "visit": {
-    "eyebrow": "Venha nos visitar",
-    "title": "A Matriz fica no coração de Dois Vizinhos. As portas estão abertas para você.",
+    "eyebrow": "Como chegar",
+    "title": "A Matriz fica no Centro de Dois Vizinhos.",
     "googleMaps": "Abrir no Google Maps",
     "waze": "Ir com o Waze",
-    "call": "Ligar"
+    "call": "Ligar",
+    "mapTitle": "Mapa com a localização da Igreja Matriz"
   },
   "notFound": {
     "title": "Página não encontrada",
@@ -109,5 +110,10 @@
   "serverError": {
     "title": "Algo deu errado",
     "description": "Tivemos um problema ao abrir esta página. Tente novamente em instantes."
+  },
+  "board": {
+    "title": "Próxima missa",
+    "where": "{{title}}, na Igreja Matriz.",
+    "action": "Ver todos os horários"
   }
 }

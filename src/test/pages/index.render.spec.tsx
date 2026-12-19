@@ -1,4 +1,5 @@
 import { screen } from "@testing-library/react";
+import { communities } from "@/content/communities";
 import { routes, sacramentLink } from "@/content/routes";
 import HomePage from "@/pages/index";
 import { renderWithProviders } from "@/test/render-with-providers";
@@ -22,6 +23,24 @@ describe("Home page", () => {
       "href",
       sacramentLink("baptism"),
     );
-    expect(screen.getAllByTestId("communities-feature-stat")).toHaveLength(3);
+  });
+
+  it("should be able to show the parish sections with real content", () => {
+    renderWithProviders(<HomePage />);
+
+    expect(screen.getByTestId("next-mass")).toBeInTheDocument();
+    expect(screen.getAllByTestId("parish-notice")).toHaveLength(4);
+    expect(screen.getAllByTestId("history-milestone")).toHaveLength(3);
+    expect(screen.getAllByTestId("community-roll-item")).toHaveLength(
+      communities.length,
+    );
+    expect(screen.getAllByTestId("ministry-roll-group").length).toBeGreaterThan(
+      1,
+    );
+    expect(screen.getAllByTestId("contact-channel")).toHaveLength(5);
+    expect(screen.getByTestId("visit-map")).toHaveAttribute(
+      "src",
+      expect.stringContaining("output=embed"),
+    );
   });
 });

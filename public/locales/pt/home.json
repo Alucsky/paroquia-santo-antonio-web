@@ -3,24 +3,60 @@
     "description": "Paróquia Santo Antônio de Pádua, em Dois Vizinhos (PR): horários de missa, sacramentos, comunidades, pastorais e a história do nosso padroeiro."
   },
   "hero": {
-    "eyebrow": "Dois Vizinhos · Paraná · desde {{year}}",
-    "titleLead": "Paróquia Santo Antônio",
-    "titleHighlight": "de Pádua",
-    "lead": "Uma comunidade de fé que celebra, acolhe e serve. Aqui você encontra os horários das missas, os sacramentos e o caminho para fazer parte.",
-    "primaryAction": "Ver horários de missa",
+    "eyebrow": "Dois Vizinhos, Paraná. Paróquia desde {{year}}.",
+    "title": "Paróquia Santo Antônio de Pádua",
+    "lead": "A Igreja Matriz fica no Centro de Dois Vizinhos. Aqui estão os horários de missa, os documentos para batizado e casamento e o contato da secretaria.",
+    "primaryAction": "Falar com a secretaria",
     "secondaryAction": "Como chegar"
   },
-  "marquee": [
-    "Santo Antônio, rogai por nós",
-    "Fé que acolhe",
-    "Comunidade que serve",
-    "Palavra que transforma",
-    "Desde 1959 em Dois Vizinhos"
-  ],
+  "mural": {
+    "noticesTitle": "Avisos da paróquia",
+    "agendaTitle": "Próximas datas",
+    "notices": [
+      {
+        "title": "Casamento",
+        "text": "Os noivos dão os nomes na secretaria 60 dias antes da data. As celebrações são aos sábados, às 17h e às 20h."
+      },
+      {
+        "title": "Batizado",
+        "text": "Os batizados são no quarto sábado de cada mês, às 9h, na Matriz. Pais e padrinhos fazem os encontros de preparação antes."
+      },
+      {
+        "title": "Feriados e festas",
+        "text": "Em feriados e festas os horários de missa podem mudar. Os avisos da semana saem no Instagram {{instagram}}."
+      },
+      {
+        "title": "Catequese",
+        "text": "Inscrições e informações de Primeira Eucaristia e Crisma pelo WhatsApp da catequese, {{catechesis}}."
+      }
+    ],
+    "agenda": {
+      "sacred-heart-mass": {
+        "title": "Missa do Sagrado Coração de Jesus",
+        "note": "Primeira sexta-feira do mês, na Matriz."
+      },
+      "eucharistic-adoration": {
+        "title": "Adoração ao Santíssimo",
+        "note": "Começa nesse horário e segue o dia inteiro."
+      },
+      "baptism": {
+        "title": "Batizados",
+        "note": "Quarto sábado do mês, na Matriz."
+      },
+      "trezena": {
+        "title": "Trezena de Santo Antônio",
+        "note": "Treze dias de oração, até a festa do padroeiro."
+      },
+      "patron-feast": {
+        "title": "Festa de Santo Antônio",
+        "note": "Dia do padroeiro, com a quermesse da comunidade."
+      }
+    }
+  },
   "quickActions": {
-    "eyebrow": "O que você procura",
-    "title": "Tudo o que você precisa, a um toque.",
-    "lead": "Os assuntos mais procurados na secretaria, organizados para você resolver rápido pelo celular.",
+    "eyebrow": "Secretaria",
+    "title": "O que mais se resolve na secretaria",
+    "lead": "Horários de missa, batizado, casamento e o WhatsApp de quem atende.",
     "items": {
       "schedule": {
         "title": "Horários de missa",
@@ -36,7 +72,7 @@
       },
       "secretary": {
         "title": "Secretaria",
-        "description": "Fale direto com a secretaria paroquial pelo WhatsApp."
+        "description": "Fale com a secretaria paroquial pelo WhatsApp."
       }
     },
     "open": "Ver mais",
@@ -44,44 +80,57 @@
   },
   "patron": {
     "eyebrow": "Nosso padroeiro",
-    "title": "Santo Antônio de Pádua, o santo de todo o mundo.",
-    "lead": "Pregador incansável, doutor da Igreja e amigo dos pobres. Ele chegou a Dois Vizinhos com os primeiros moradores e até hoje dá nome e alma à nossa paróquia.",
+    "title": "Santo Antônio de Pádua, padroeiro da paróquia.",
+    "lead": "Frade franciscano, pregador e doutor da Igreja. A festa dele é no dia 13 de junho, depois dos treze dias da trezena.",
     "quote": "Cessem as palavras, falem as obras.",
     "quoteSource": "Santo Antônio, Sermões",
     "action": "Conhecer a história dele",
     "imageAlt": "Pintura de Santo Antônio de Pádua ajoelhado, em hábito franciscano, olhando para o Menino Jesus que aparece na luz"
   },
-  "weekly": {
-    "eyebrow": "Semana na Matriz",
-    "title": "Horários de missa",
-    "lead": "Celebrações fixas da Igreja Matriz. Em feriados e festas os horários podem mudar. Acompanhe os avisos."
+  "history": {
+    "eyebrow": "Nossa história",
+    "title": "A capela da praça virou paróquia em 1959.",
+    "lead": "Os primeiros devotos de Santo Antônio chegaram em 1956, quando Dois Vizinhos ainda era uma aldeia. Três anos depois, a capela da antiga Praça Ademar da Costa Machado, hoje Praça Ari Jaime Muller, foi elevada a paróquia.",
+    "milestones": [
+      {
+        "year": "1956",
+        "text": "Chegam os primeiros devotos de Santo Antônio."
+      },
+      {
+        "year": "1959",
+        "text": "A capela da praça é elevada a Paróquia Santo Antônio de Pádua."
+      },
+      {
+        "year": "1949 a 1999",
+        "text": "As linhas do interior e os bairros da cidade recebem seus padroeiros e formam as comunidades da paróquia."
+      }
+    ],
+    "source": "Fonte: livro “História dos 40 anos da Paróquia Santo Antônio de Pádua”, de Valdir Luiz Pagnoncelli.",
+    "action": "Ler a história da paróquia",
+    "imageAlt": "Altar da Igreja Matriz preparado para a celebração",
+    "feastAlt": "Missa na escadaria da Matriz durante a festa de Santo Antônio"
   },
   "community": {
-    "eyebrow": "Igreja viva",
-    "title": "Uma paróquia feita de muitas comunidades.",
-    "lead": "Das linhas do interior aos bairros da cidade, cada comunidade acolheu seu padroeiro e mantém viva a fé. E as pastorais e movimentos levam essa fé para o dia a dia.",
-    "communitiesAction": "Conhecer as comunidades",
-    "ministriesAction": "Ver pastorais",
-    "stats": {
-      "communities": {
-        "title": "Comunidades do interior",
-        "description": "Capelas nas linhas e distritos de Dois Vizinhos."
-      },
-      "neighborhoods": {
-        "title": "Bairros da cidade",
-        "description": "Comunidades urbanas com padroeiro e vida própria."
-      },
-      "ministries": {
-        "title": "Pastorais e movimentos",
-        "description": "Grupos que servem na liturgia, na formação e na caridade."
-      }
+    "eyebrow": "Comunidades e capelas",
+    "title": "{{count}} comunidades e bairros, cada um com seu padroeiro.",
+    "lead": "São {{communities}} comunidades no interior e {{neighborhoods}} bairros na cidade. Na página de cada uma estão o padroeiro, o ano em que ele chegou e as famílias que o acolheram.",
+    "kinds": {
+      "community": "No interior",
+      "neighborhood": "Na cidade"
     },
-    "more": "+ {{count}} comunidades"
+    "yearNote": "O ano ao lado é o da chegada do padroeiro à comunidade.",
+    "communitiesAction": "Conhecer as comunidades",
+    "ministriesAction": "Ver as pastorais"
+  },
+  "ministries": {
+    "eyebrow": "Pastorais e grupos",
+    "title": "{{count}} pastorais, movimentos e grupos.",
+    "lead": "Quem quer participar de um deles pode falar com a secretaria."
   },
   "gallery": {
-    "eyebrow": "Vida paroquial",
-    "title": "Momentos que contam a nossa história.",
-    "lead": "Celebrações, sacramentos e encontros que reúnem a comunidade ao longo do ano.",
+    "eyebrow": "Galeria",
+    "title": "Fotos da vida da paróquia",
+    "lead": "Batizados, crismas, a festa do padroeiro e os encontros das pastorais.",
     "items": {
       "choir": "Coral reunido diante do altar da Matriz",
       "baptism": "Celebração de batismo",
@@ -89,6 +138,19 @@
       "confirmation": "Celebração da Crisma",
       "missionaryChildhood": "Encontro da Infância e Adolescência Missionária",
       "ministers": "Ministros reunidos em formação"
+    }
+  },
+  "contact": {
+    "eyebrow": "Contato",
+    "title": "Fale com a secretaria",
+    "lead": "O WhatsApp é o caminho mais rápido. A secretaria também atende por telefone, por e-mail e no balcão, na Matriz.",
+    "action": "Chamar no WhatsApp {{number}}",
+    "channels": {
+      "whatsapp": "WhatsApp da secretaria",
+      "phone": "Telefone",
+      "catechesis": "WhatsApp da catequese",
+      "email": "E-mail",
+      "instagram": "Instagram"
     }
   }
 }

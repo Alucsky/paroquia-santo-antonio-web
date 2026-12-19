@@ -11,7 +11,7 @@ O visual precisa transmitir tradição e acolhimento, mas com acabamento moderno
 
 - Paletas próprias: `terracotta` (o telhado da Matriz e o brasão), `gold` (detalhes litúrgicos) e `umber` (o hábito franciscano).
 - Tokens semânticos (`brand`, `accent`, `ink`, `paper`, `line`) usados nos componentes; nunca cor crua.
-- Tipografia: Fraunces (serifada, títulos) + Manrope (texto).
+- Tipografia: Alegreya (serifada, títulos) + Alegreya Sans (texto).
 - Breakpoints padrão do Chakra, mobile first (`base` → `sm` → `md` → `lg`).
 - Tema claro fixo.
 

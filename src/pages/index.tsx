@@ -1,14 +1,12 @@
-import { Box, Container } from "@chakra-ui/react";
 import { useTranslation } from "next-i18next";
 import { CommunitiesFeature } from "@/components/home/communities-feature";
+import { ContactFeature } from "@/components/home/contact-feature";
+import { HistoryFeature } from "@/components/home/history-feature";
 import { HomeHero } from "@/components/home/home-hero";
 import { ParishLifeGallery } from "@/components/home/parish-life-gallery";
+import { ParishMural } from "@/components/home/parish-mural";
 import { PatronFeature } from "@/components/home/patron-feature";
 import { QuickActions } from "@/components/home/quick-actions";
-import { WeeklySchedule } from "@/components/schedule/weekly-schedule";
-import { Marquee } from "@/components/shared/marquee";
-import { Reveal } from "@/components/shared/reveal";
-import { SectionHeading } from "@/components/shared/section-heading";
 import { Seo } from "@/components/shared/seo";
 import { VisitSection } from "@/components/shared/visit-section";
 import { parish } from "@/content/parish";
@@ -17,7 +15,6 @@ import { withTranslations } from "@/lib/static-translations";
 
 export default function HomePage() {
   const { t } = useTranslation("home");
-  const marqueeItems = t("marquee", { returnObjects: true }) as string[];
 
   return (
     <>
@@ -48,29 +45,16 @@ export default function HomePage() {
         }}
       />
       <HomeHero />
-      <Marquee items={marqueeItems} />
+      <ParishMural />
       <QuickActions />
       <PatronFeature />
-      <Box as="section" py={{ base: "16", md: "24" }} data-testid="home-weekly">
-        <Container maxW="page" px={{ base: "5", md: "8" }}>
-          <Reveal>
-            <SectionHeading
-              eyebrow={t("weekly.eyebrow")}
-              title={t("weekly.title")}
-              lead={t("weekly.lead")}
-              mb={{ base: "10", md: "12" }}
-            />
-          </Reveal>
-          <Reveal delay={1}>
-            <WeeklySchedule />
-          </Reveal>
-        </Container>
-      </Box>
+      <HistoryFeature />
       <CommunitiesFeature />
       <ParishLifeGallery />
+      <ContactFeature />
       <VisitSection />
     </>
   );
 }
 
-export const getStaticProps = withTranslations(["home"]);
+export const getStaticProps = withTranslations(["home", "ministries"]);
