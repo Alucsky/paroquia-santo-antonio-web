@@ -11,7 +11,7 @@ import NextLink from "next/link";
 import { useTranslation } from "next-i18next";
 import type { CSSProperties } from "react";
 import { LuMapPin } from "react-icons/lu";
-import { WeekBoard } from "@/components/home/week-board";
+import { NextMass } from "@/components/home/next-mass";
 import { BackgroundVideo } from "@/components/shared/background-video";
 import { parish } from "@/content/parish";
 import { routes } from "@/content/routes";
@@ -89,7 +89,7 @@ export function HomeHero() {
               style={{ "--intro-delay": "1.32s" } as CSSProperties}
             >
               <Button asChild size="lg" variant="solid">
-                <NextLink href={routes.schedule}>
+                <NextLink href={routes.contact}>
                   {t("hero.primaryAction")}
                 </NextLink>
               </Button>
@@ -114,7 +114,7 @@ export function HomeHero() {
             data-intro-delay=""
             style={{ "--intro-delay": "1.35s" } as CSSProperties}
           >
-            <WeekBoard />
+            <NextMass />
           </Box>
         </Grid>
       </Container>
