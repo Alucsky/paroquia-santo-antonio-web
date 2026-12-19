@@ -112,14 +112,8 @@
     "description": "We had a problem opening this page. Please try again in a moment."
   },
   "board": {
-    "place": "Main church",
-    "title": "Times of the week",
-    "next": "Next celebration:",
-    "today": "today",
-    "monthlyTitle": "Every month",
-    "monthly": [
-      "First Friday, 3:00 PM: Mass of the Sacred Heart of Jesus.",
-      "On the 13th, from 8:30 AM: Eucharistic adoration all day."
-    ]
+    "title": "Next Mass",
+    "where": "{{title}}, at the main church.",
+    "action": "See all Mass times"
   }
 }

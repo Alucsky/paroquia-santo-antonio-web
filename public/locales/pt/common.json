@@ -112,14 +112,8 @@
     "description": "Tivemos um problema ao abrir esta página. Tente novamente em instantes."
   },
   "board": {
-    "place": "Igreja Matriz",
-    "title": "Horários da semana",
-    "next": "Próxima celebração:",
-    "today": "hoje",
-    "monthlyTitle": "Todo mês",
-    "monthly": [
-      "Primeira sexta-feira, 15h: Missa do Sagrado Coração de Jesus.",
-      "Dia 13, a partir das 8h30: Adoração ao Santíssimo o dia inteiro."
-    ]
+    "title": "Próxima missa",
+    "where": "{{title}}, na Igreja Matriz.",
+    "action": "Ver todos os horários"
   }
 }

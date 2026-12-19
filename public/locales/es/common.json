@@ -112,14 +112,8 @@
     "description": "Tuvimos un problema al abrir esta página. Inténtalo de nuevo en unos instantes."
   },
   "board": {
-    "place": "Iglesia Matriz",
-    "title": "Horarios de la semana",
-    "next": "Próxima celebración:",
-    "today": "hoy",
-    "monthlyTitle": "Cada mes",
-    "monthly": [
-      "Primer viernes, 15:00: Misa del Sagrado Corazón de Jesús.",
-      "Día 13, desde las 8:30: Adoración al Santísimo todo el día."
-    ]
+    "title": "Próxima misa",
+    "where": "{{title}}, en la iglesia Matriz.",
+    "action": "Ver todos los horarios"
   }
 }

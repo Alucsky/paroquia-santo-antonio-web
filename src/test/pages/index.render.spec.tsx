@@ -28,7 +28,7 @@ describe("Home page", () => {
   it("should be able to show the parish sections with real content", () => {
     renderWithProviders(<HomePage />);
 
-    expect(screen.getByTestId("week-board")).toBeInTheDocument();
+    expect(screen.getByTestId("next-mass")).toBeInTheDocument();
     expect(screen.getAllByTestId("parish-notice")).toHaveLength(4);
     expect(screen.getAllByTestId("history-milestone")).toHaveLength(3);
     expect(screen.getAllByTestId("community-roll-item")).toHaveLength(
