@@ -13,3 +13,8 @@ npm-debug.log*
 next-env.d.ts
 /public/sitemap.xml
 /public/robots.txt
+/public/_headers
+.open-next
+.wrangler
+.dev.vars*
+.playwright-mcp

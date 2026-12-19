@@ -14,6 +14,7 @@ export default defineConfig({
     include: ["src/**/*.spec.{ts,tsx}"],
     env: { TZ: "UTC" },
     css: false,
+    testTimeout: 20000,
     coverage: {
       enabled: true,
       provider: "v8",

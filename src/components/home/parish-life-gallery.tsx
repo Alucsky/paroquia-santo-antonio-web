@@ -40,7 +40,7 @@ export function ParishLifeGallery() {
         >
           {parishLifeGallery.map((image, index) => (
             <GridItem key={image.key} {...layout[index]}>
-              <Reveal delay={index} h="full">
+              <Reveal variant="zoom" delay={index} h="full">
                 <Box
                   as="figure"
                   position="relative"

@@ -8,33 +8,16 @@ import {
   Stack,
   Text,
 } from "@chakra-ui/react";
-import { getImageProps } from "next/image";
 import NextLink from "next/link";
 import { useTranslation } from "next-i18next";
 import type { CSSProperties } from "react";
 import { LuArrowRight, LuMapPin } from "react-icons/lu";
 import { NextCelebration } from "@/components/home/next-celebration";
-import { churchImages } from "@/content/gallery";
+import { BackgroundVideo } from "@/components/shared/background-video";
 import { parish } from "@/content/parish";
 import { routes } from "@/content/routes";
+import { backgroundVideos } from "@/content/videos";
 import { toMapsLink } from "@/utils/contact-links";
-
-const sharedImageProps = {
-  alt: "",
-  fill: true,
-  priority: true,
-  sizes: "100vw",
-};
-
-const { props: desktopImage } = getImageProps({
-  ...sharedImageProps,
-  src: churchImages.facade.src,
-});
-
-const { props: mobileImage } = getImageProps({
-  ...sharedImageProps,
-  src: churchImages.nave.src,
-});
 
 export function HomeHero() {
   const { t } = useTranslation("home");
@@ -47,18 +30,11 @@ export function HomeHero() {
       data-testid="home-hero"
     >
       <Box position="absolute" inset="0" overflow="hidden">
-        <picture>
-          <source media="(min-width: 48em)" srcSet={desktopImage.srcSet} />
-          <img
-            {...mobileImage}
-            alt={sharedImageProps.alt}
-            style={{
-              ...mobileImage.style,
-              objectFit: "cover",
-              objectPosition: "50% 35%",
-            }}
-          />
-        </picture>
+        <BackgroundVideo
+          video={backgroundVideos.hero}
+          priority
+          objectPosition="50% 40%"
+        />
         <Box
           position="absolute"
           inset="0"
