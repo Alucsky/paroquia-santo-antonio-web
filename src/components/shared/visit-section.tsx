@@ -82,7 +82,7 @@ export function VisitSection() {
                     <LuMapPin aria-hidden="true" />
                   </Box>
                   <span>
-                    {parish.address.street} – {parish.address.district},{" "}
+                    {parish.address.street}, {parish.address.district},{" "}
                     {parish.address.city}/{parish.state}
                   </span>
                 </Text>

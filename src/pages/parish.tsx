@@ -121,7 +121,7 @@ export default function ParishPage() {
                   borderColor="line.strong"
                 >
                   {milestones.map((milestone) => {
-                    const [startYear, endYear] = milestone.year.split("–");
+                    const [startYear, endYear] = milestone.year.split("-");
                     return (
                       <Grid
                         as="li"
@@ -156,12 +156,8 @@ export default function ParishPage() {
                               lineHeight="1"
                               data-testid="parish-milestone-end"
                             >
-                              <Text
-                                as="span"
-                                aria-hidden="true"
-                                color="frame.gold"
-                              >
-                                —{" "}
+                              <Text as="span" color="frame.gold">
+                                {t("history.until")}{" "}
                               </Text>
                               {endYear}
                             </Text>

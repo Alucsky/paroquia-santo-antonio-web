@@ -13,9 +13,9 @@ describe("OfficeHours", () => {
     expect(
       screen.getByRole("heading", { name: "Atendimento dos padres" }),
     ).toBeInTheDocument();
-    expect(container).toHaveTextContent("segunda-feira – sexta-feira");
-    expect(container).toHaveTextContent("8:00 – 11:45");
+    expect(container).toHaveTextContent("segunda-feira a sexta-feira");
+    expect(container).toHaveTextContent("8:00 às 11:45");
     expect(container).toHaveTextContent("quarta-feira");
-    expect(container).toHaveTextContent("14:00 – 17:00");
+    expect(container).toHaveTextContent("14:00 às 17:00");
   });
 });

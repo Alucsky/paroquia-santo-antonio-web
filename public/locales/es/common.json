@@ -87,6 +87,8 @@
     "noMass": "Sin misa en la Matriz"
   },
   "officeHours": {
+    "dayRange": "{{from}} a {{to}}",
+    "timeRange": "{{from}} a {{to}}",
     "secretary": "Secretaría parroquial",
     "priests": "Atención de los sacerdotes",
     "morning": "Mañana",
