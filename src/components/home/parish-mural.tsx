@@ -1,8 +1,9 @@
-import { Box, Container, Grid, Heading, Text } from "@chakra-ui/react";
+import { Box, Button, Container, Grid, Heading, Text } from "@chakra-ui/react";
+import NextLink from "next/link";
 import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
 import { Reveal } from "@/components/shared/reveal";
-import { parish } from "@/content/parish";
+import { routes } from "@/content/routes";
 import { useNow } from "@/hooks/use-now";
 import { toIntlLocale } from "@/lib/i18n";
 import { getParishAgenda } from "@/utils/parish-agenda";
@@ -11,21 +12,14 @@ import {
   formatSpokenTime,
 } from "@/utils/upcoming-celebrations";
 
-type Notice = { title: string; text: string };
-
-// Standing notices of the parish office on the left, the next dated
-// celebrations on the right.
+// The next dated celebrations of the parish. Nothing here is typed by hand:
+// the dates come from the monthly rules and the patron's days.
 export function ParishMural() {
   const { t } = useTranslation("home");
   const { locale } = useRouter();
   const intlLocale = toIntlLocale(locale);
   const now = useNow();
   const agenda = now ? getParishAgenda(now) : [];
-  const notices = t("mural.notices", {
-    returnObjects: true,
-    instagram: parish.social.instagramHandle,
-    catechesis: parish.contact.catechesisWhatsapp,
-  }) as Notice[];
 
   return (
     <Box
@@ -36,47 +30,37 @@ export function ParishMural() {
     >
       <Container maxW="page" px={{ base: "5", md: "8" }}>
         <Grid
-          templateColumns={{ base: "1fr", lg: "1.15fr 1fr" }}
-          gap={{ base: "14", lg: "20" }}
+          templateColumns={{ base: "1fr", lg: "1fr 1.9fr" }}
+          gap={{ base: "8", lg: "16" }}
+          alignItems="start"
         >
           <Reveal>
             <Heading
               as="h2"
               textStyle="display"
               fontSize={{ base: "3xl", md: "5xl" }}
-              mb={{ base: "6", md: "8" }}
-            >
-              {t("mural.noticesTitle")}
-            </Heading>
-            <Box className="notice-board">
-              {notices.map((notice) => (
-                <Box
-                  as="article"
-                  key={notice.title}
-                  className="notice"
-                  data-testid="parish-notice"
-                >
-                  <Text as="h3" className="notice__title">
-                    {notice.title}
-                  </Text>
-                  <Text className="notice__text">{notice.text}</Text>
-                </Box>
-              ))}
-            </Box>
-          </Reveal>
-
-          <Reveal delay={1}>
-            <Heading
-              as="h2"
-              textStyle="display"
-              fontSize={{ base: "3xl", md: "5xl" }}
-              mb={{ base: "6", md: "8" }}
             >
               {t("mural.agendaTitle")}
             </Heading>
+            <Text
+              mt="4"
+              fontSize={{ base: "md", md: "lg" }}
+              color="fg.muted"
+              maxW="34ch"
+            >
+              {t("mural.agendaLead")}
+            </Text>
+            <Button asChild variant="outline" mt="6">
+              <NextLink href={routes.schedule}>
+                {t("mural.agendaAction")}
+              </NextLink>
+            </Button>
+          </Reveal>
+
+          <Reveal delay={1}>
             <Box
               as="ol"
-              className="agenda"
+              className="agenda agenda--columns"
               aria-live="polite"
               data-testid="parish-agenda"
             >

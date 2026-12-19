@@ -10,26 +10,9 @@
     "secondaryAction": "Cómo llegar"
   },
   "mural": {
-    "noticesTitle": "Avisos de la parroquia",
     "agendaTitle": "Próximas fechas",
-    "notices": [
-      {
-        "title": "Matrimonio",
-        "text": "Los novios dan sus nombres en la secretaría 60 días antes de la fecha. Las celebraciones son los sábados, a las 17:00 y a las 20:00."
-      },
-      {
-        "title": "Bautismo",
-        "text": "Los bautismos son el cuarto sábado de cada mes, a las 9:00, en la Matriz. Padres y padrinos hacen antes los encuentros de preparación."
-      },
-      {
-        "title": "Feriados y fiestas",
-        "text": "En feriados y fiestas los horarios de misa pueden cambiar. Los avisos de la semana salen en Instagram {{instagram}}."
-      },
-      {
-        "title": "Catequesis",
-        "text": "Inscripciones e información de Primera Comunión y Confirmación por el WhatsApp de la catequesis, {{catechesis}}."
-      }
-    ],
+    "agendaLead": "Fechas que se repiten cada mes y los días del patrono, siempre en la iglesia Matriz.",
+    "agendaAction": "Ver todos los horarios",
     "agenda": {
       "sacred-heart-mass": {
         "title": "Misa del Sagrado Corazón de Jesús",

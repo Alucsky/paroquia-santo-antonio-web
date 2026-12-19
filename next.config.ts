@@ -5,7 +5,9 @@ import routeMap from "./src/content/routes.json";
 const localizedRoutes = Object.values(routeMap);
 
 const deployEnv = process.env.NEXT_PUBLIC_DEPLOY_ENV;
-const isIndexable = deployEnv === undefined || deployEnv === "production";
+const isIndexable =
+  process.env.NEXT_PUBLIC_ALLOW_INDEXING !== "false" &&
+  (deployEnv === undefined || deployEnv === "production");
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,

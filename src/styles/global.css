@@ -375,42 +375,6 @@ html.lenis body {
   }
 }
 
-/* Notices: slips of paper on the parish board. */
-.notice-board {
-  display: grid;
-  gap: 1rem;
-}
-
-@media (min-width: 40em) {
-  .notice-board {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.notice {
-  padding: 1.1rem 1.25rem 1.25rem;
-  background: #fffdf7;
-  border-top: 4px solid #a32a1e;
-  box-shadow: 0 1px 0 rgba(31, 24, 19, 0.18);
-}
-
-.notice:nth-child(even) {
-  border-top-color: #2d4c36;
-}
-
-.notice__title {
-  font-family: var(--font-display), Georgia, serif;
-  font-weight: 800;
-  font-size: 1.25rem;
-  line-height: 1.15;
-}
-
-.notice__text {
-  margin-top: 0.4rem;
-  line-height: 1.5;
-  color: #43372d;
-}
-
 /* Agenda: dated lines, as on a wall calendar. */
 .agenda {
   list-style: none;
@@ -418,6 +382,17 @@ html.lenis body {
   padding: 0;
   min-height: 24rem;
   border-top: 2px solid #1f1813;
+}
+
+/* Wide screens: the dates read across two columns, in date order. */
+@media (min-width: 62em) {
+  .agenda--columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 3rem;
+    align-content: start;
+    min-height: 14rem;
+  }
 }
 
 .agenda__entry {
