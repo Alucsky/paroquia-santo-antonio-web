@@ -106,7 +106,7 @@ export function SiteFooter() {
               {t("footer.contact")}
             </Text>
             <Text color="whiteAlpha.800">
-              {parish.address.street} – {parish.address.district}
+              {parish.address.street}, {parish.address.district}
               <br />
               {parish.address.zipCode} · {parish.address.city}/{parish.state}
             </Text>

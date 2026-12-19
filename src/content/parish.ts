@@ -5,7 +5,7 @@ export const parish = {
   state: "PR",
   foundedYear: 1959,
   devoteesArrivalYear: 1956,
-  diocese: "Diocese de Palmas – Francisco Beltrão",
+  diocese: "Diocese de Palmas, Francisco Beltrão",
   address: {
     street: "Rua Prudente de Morais, 628",
     district: "Centro",

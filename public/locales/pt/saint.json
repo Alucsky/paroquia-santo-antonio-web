@@ -7,7 +7,7 @@
     "eyebrow": "Nosso padroeiro",
     "titleLead": "Santo Antônio",
     "titleHighlight": "de Pádua",
-    "lead": "Nasceu Fernando, em Lisboa. Tornou-se Antônio, frade franciscano, pregador dos papas e doutor da Igreja. Oito séculos depois, continua sendo um dos santos mais amados do mundo — e o padroeiro de Dois Vizinhos.",
+    "lead": "Nasceu Fernando, em Lisboa. Tornou-se Antônio, frade franciscano, pregador dos papas e doutor da Igreja. Oito séculos depois, continua sendo um dos santos mais amados do mundo e o padroeiro de Dois Vizinhos.",
     "facts": {
       "born": { "label": "Nascimento", "value": "Lisboa, 1195" },
       "died": { "label": "Falecimento", "value": "Pádua, 1231" },
@@ -16,7 +16,7 @@
   },
   "portrait": {
     "alt": "Pintura de Francisco de Zurbarán: Santo Antônio ajoelhado, em hábito franciscano, de mãos postas, contempla o Menino Jesus que aparece numa luz dourada; aos seus pés, um livro aberto e lírios brancos",
-    "caption": "Francisco de Zurbarán, “Aparição do Menino Jesus a Santo Antônio de Pádua”, c. 1627–1630. Acervo do MASP, São Paulo. Obra em domínio público.",
+    "caption": "Francisco de Zurbarán, “Aparição do Menino Jesus a Santo Antônio de Pádua”, c. 1627 a 1630. Acervo do MASP, São Paulo. Obra em domínio público.",
     "source": "Ver fonte"
   },
   "marquee": [
@@ -29,7 +29,7 @@
   "timeline": {
     "eyebrow": "Uma vida em dez momentos",
     "title": "De Lisboa a Pádua.",
-    "lead": "Santo Antônio viveu apenas 36 anos. Foi tempo suficiente para mudar de nome, de ordem, de país — e marcar a história da Igreja.",
+    "lead": "Santo Antônio viveu apenas 36 anos. Foi tempo suficiente para mudar de nome, de ordem, de país e marcar a história da Igreja.",
     "items": [
       {
         "year": "1195",
@@ -69,7 +69,7 @@
       {
         "year": "1232",
         "title": "Santo em menos de um ano",
-        "description": "Em 30 de maio, o papa Gregório IX o canoniza — uma das canonizações mais rápidas da história da Igreja."
+        "description": "Em 30 de maio, o papa Gregório IX o canoniza, uma das canonizações mais rápidas da história da Igreja."
       },
       {
         "year": "1263",
@@ -125,14 +125,14 @@
       },
       "marriage": {
         "title": "O santo casamenteiro",
-        "description": "Pela fama de ajudar jovens a formar família, tornou-se o padroeiro dos namorados no Brasil — e junho virou o mês das festas e dos pedidos."
+        "description": "Pela fama de ajudar jovens a formar família, tornou-se o padroeiro dos namorados no Brasil, e junho virou o mês das festas e dos pedidos."
       }
     }
   },
   "town": {
     "eyebrow": "Santo Antônio em Dois Vizinhos",
     "title": "Ele chegou antes da cidade.",
-    "lead": "Em {{arrival}}, os primeiros devotos trouxeram Santo Antônio para uma pequena aldeia no sudoeste do Paraná. Em {{founded}}, a capela da praça central foi elevada a paróquia — antes mesmo de Dois Vizinhos ser município.",
+    "lead": "Em {{arrival}}, os primeiros devotos trouxeram Santo Antônio para uma pequena aldeia no sudoeste do Paraná. Em {{founded}}, a capela da praça central foi elevada a paróquia, antes mesmo de Dois Vizinhos ser município.",
     "quote": "Santo Antônio chegou a Dois Vizinhos antes do primeiro prefeito.",
     "quoteSource": "Valdir Luiz Pagnoncelli, “História dos 40 anos da Paróquia Santo Antônio de Pádua”",
     "imageAlt": "Altar da Igreja Matriz Santo Antônio de Pádua, com a grande cruz sob o arco"

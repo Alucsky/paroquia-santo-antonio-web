@@ -87,6 +87,8 @@
     "noMass": "No Mass at the main church"
   },
   "officeHours": {
+    "dayRange": "{{from}} to {{to}}",
+    "timeRange": "{{from}} to {{to}}",
     "secretary": "Parish office",
     "priests": "Meet the priests",
     "morning": "Morning",
