@@ -63,6 +63,10 @@ Object.defineProperty(window, "matchMedia", {
 
 Object.defineProperty(window, "scrollTo", { writable: true, value: () => {} });
 
+// jsdom does not implement media playback.
+window.HTMLMediaElement.prototype.play = () => Promise.resolve();
+window.HTMLMediaElement.prototype.pause = () => {};
+
 afterEach(() => {
   cleanup();
   routerState.pathname = "/";

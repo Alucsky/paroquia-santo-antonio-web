@@ -5,6 +5,7 @@ import type { AppProps } from "next/app";
 import { appWithTranslation } from "next-i18next";
 import type { ReactElement, ReactNode } from "react";
 import { Provider } from "@/components/ui/provider";
+import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
 import { SiteLayout } from "@/layouts/site-layout";
 import { fraunces, manrope } from "@/lib/fonts";
 
@@ -25,6 +26,7 @@ const defaultLayout: GetLayout = (page) => <SiteLayout>{page}</SiteLayout>;
 
 function App({ Component, pageProps }: AppPropsWithLayout) {
   const getLayout = Component.getLayout ?? defaultLayout;
+  useSmoothScroll();
 
   return (
     <Provider>
