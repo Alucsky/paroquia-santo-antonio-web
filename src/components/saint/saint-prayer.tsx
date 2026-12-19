@@ -127,7 +127,7 @@ export function SaintPrayer() {
                     letterSpacing="0.2em"
                     color="brand.fg"
                   >
-                    — {t("prayer.eyebrow")} —
+                    {t("prayer.eyebrow")}
                   </Text>
                   <Heading
                     as="h2"

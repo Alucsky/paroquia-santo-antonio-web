@@ -24,7 +24,7 @@ describe("HolyCard", () => {
     expect(
       screen.getByRole("heading", { level: 3, name: "Batizado" }),
     ).toBeInTheDocument();
-    expect(screen.getByTestId("holy-card")).toHaveTextContent("— 01 —");
+    expect(screen.getByTestId("holy-card")).toHaveTextContent("01");
     expect(screen.getByTestId("holy-card")).toHaveTextContent(
       "Datas e documentos",
     );

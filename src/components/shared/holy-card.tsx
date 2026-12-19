@@ -119,7 +119,7 @@ export function HolyCard({
               letterSpacing="0.2em"
               color="brand.fg"
             >
-              — {eyebrow} —
+              {eyebrow}
             </Text>
           ) : null}
           <Heading
