@@ -108,7 +108,7 @@ export function SiteFooter() {
             <Text color="whiteAlpha.800">
               {parish.address.street}, {parish.address.district}
               <br />
-              {parish.address.zipCode} · {parish.address.city}/{parish.state}
+              {parish.address.zipCode}, {parish.address.city}/{parish.state}
             </Text>
             <Link
               href={toPhoneLink(parish.contact.phone)}

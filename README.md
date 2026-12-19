@@ -50,7 +50,7 @@ O site é **100% estático**: todas as páginas são geradas no build (SSG). Nã
 |---|---|
 | Framework | [Next.js 15](https://nextjs.org) com **Pages Router** e `getStaticProps` |
 | UI | [Chakra UI v3](https://chakra-ui.com) com tema e recipes próprios em `src/styles/` |
-| Tipografia | Fraunces (títulos) e Manrope (texto) via `next/font` |
+| Tipografia | Alegreya (títulos) e Alegreya Sans (texto) via `next/font` |
 | Ícones | [`react-icons/lu`](https://react-icons.github.io/react-icons/icons/lu/) |
 | i18n | `next-i18next` (pt, en, es) |
 | Testes | Vitest + Testing Library sobre `jsdom` |

@@ -32,114 +32,121 @@ export function VisitSection() {
   return (
     <Box as="section" py={{ base: "16", md: "24" }} data-testid="visit-section">
       <Container maxW="page" px={{ base: "5", md: "8" }}>
-        <Reveal>
-          <Grid
-            templateColumns={{ base: "1fr", lg: "1.2fr 1fr" }}
-            gap={{ base: "8", lg: "12" }}
-            bg="brand.solid"
-            color="white"
-            rounded={{ base: "2xl", md: "3xl" }}
-            p={{ base: "7", md: "14" }}
-            position="relative"
-            overflow="hidden"
-          >
-            <BackgroundVideo
-              video={backgroundVideos.visit}
-              sizes="(min-width: 80em) 76rem, 100vw"
-            />
-            <Box
-              aria-hidden="true"
-              position="absolute"
-              inset="0"
-              bg="linear-gradient(100deg, rgba(122,38,22,0.94) 0%, rgba(122,38,22,0.82) 55%, rgba(60,20,12,0.7) 100%)"
-            />
-            <Box
-              aria-hidden="true"
-              position="absolute"
-              right="-20"
-              bottom="-24"
-              boxSize="80"
-              rounded="full"
-              borderWidth="40px"
-              borderColor="whiteAlpha.100"
-            />
-            <Stack gap="5" position="relative">
-              <Text textStyle="eyebrow" color="gold.200">
-                {t("visit.eyebrow")}
-              </Text>
-              <Heading
-                as="h2"
-                textStyle="display"
-                fontSize={{ base: "3xl", md: "5xl" }}
-                fontWeight="500"
-                textWrap="balance"
-              >
-                {t("visit.title")}
-              </Heading>
-              <Stack gap="1" color="whiteAlpha.900">
-                <Text display="flex" gap="2" alignItems="flex-start">
-                  <Box as="span" mt="1" flexShrink="0">
-                    <LuMapPin aria-hidden="true" />
-                  </Box>
-                  <span>
-                    {parish.address.street}, {parish.address.district},{" "}
-                    {parish.address.city}/{parish.state}
-                  </span>
+        <Grid
+          templateColumns={{ base: "1fr", lg: "1fr 1fr" }}
+          gap={{ base: "4", lg: "6" }}
+          alignItems="stretch"
+        >
+          <Reveal>
+            <Grid
+              templateColumns="1fr"
+              gap="8"
+              h="full"
+              bg="brand.emphasized"
+              color="white"
+              rounded="card"
+              p={{ base: "7", md: "12" }}
+              position="relative"
+              overflow="hidden"
+              alignContent="space-between"
+            >
+              <BackgroundVideo
+                video={backgroundVideos.visit}
+                sizes="(min-width: 62em) 38rem, 100vw"
+              />
+              <Box
+                aria-hidden="true"
+                position="absolute"
+                inset="0"
+                bg="rgba(96,24,17,0.86)"
+              />
+              <Stack gap="5" position="relative">
+                <Text textStyle="eyebrow" color="accent.onDark">
+                  {t("visit.eyebrow")}
                 </Text>
+                <Heading
+                  as="h2"
+                  textStyle="display"
+                  fontSize={{ base: "3xl", md: "4xl" }}
+                  textWrap="balance"
+                >
+                  {t("visit.title")}
+                </Heading>
+                <Stack gap="1" color="whiteAlpha.900">
+                  <Text display="flex" gap="2" alignItems="flex-start">
+                    <Box as="span" mt="1" flexShrink="0">
+                      <LuMapPin aria-hidden="true" />
+                    </Box>
+                    <span>
+                      {parish.address.street}, {parish.address.district},{" "}
+                      {parish.address.city}/{parish.state}
+                    </span>
+                  </Text>
+                </Stack>
               </Stack>
-            </Stack>
-            <Stack gap="3" justify="center" position="relative">
-              <Button
-                asChild
-                variant="light"
-                size="lg"
-                justifyContent="space-between"
-              >
-                <a
-                  href={toMapsLink(latitude, longitude)}
-                  target="_blank"
-                  rel="noopener noreferrer"
+              <Stack gap="3" justify="center" position="relative">
+                <Button
+                  asChild
+                  variant="light"
+                  size="lg"
+                  justifyContent="space-between"
                 >
-                  {t("visit.googleMaps")}
-                  <LuMapPin aria-hidden="true" />
-                </a>
-              </Button>
-              <Button
-                asChild
-                variant="light"
-                size="lg"
-                justifyContent="space-between"
-              >
-                <a
-                  href={toWazeLink(latitude, longitude)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {t("visit.waze")}
-                  <LuNavigation aria-hidden="true" />
-                </a>
-              </Button>
-              <Grid templateColumns="1fr 1fr" gap="3">
-                <Button asChild variant="ink" size="lg">
                   <a
-                    href={toWhatsappLink(parish.contact.whatsapp)}
+                    href={toMapsLink(latitude, longitude)}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <LuMessageCircle aria-hidden="true" />
-                    WhatsApp
+                    {t("visit.googleMaps")}
+                    <LuMapPin aria-hidden="true" />
                   </a>
                 </Button>
-                <Button asChild variant="ink" size="lg">
-                  <a href={toPhoneLink(parish.contact.phone)}>
-                    <LuPhone aria-hidden="true" />
-                    {t("visit.call")}
+                <Button
+                  asChild
+                  variant="light"
+                  size="lg"
+                  justifyContent="space-between"
+                >
+                  <a
+                    href={toWazeLink(latitude, longitude)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t("visit.waze")}
+                    <LuNavigation aria-hidden="true" />
                   </a>
                 </Button>
-              </Grid>
-            </Stack>
-          </Grid>
-        </Reveal>
+                <Grid templateColumns="1fr 1fr" gap="3">
+                  <Button asChild variant="ink" size="lg">
+                    <a
+                      href={toWhatsappLink(parish.contact.whatsapp)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <LuMessageCircle aria-hidden="true" />
+                      WhatsApp
+                    </a>
+                  </Button>
+                  <Button asChild variant="ink" size="lg">
+                    <a href={toPhoneLink(parish.contact.phone)}>
+                      <LuPhone aria-hidden="true" />
+                      {t("visit.call")}
+                    </a>
+                  </Button>
+                </Grid>
+              </Stack>
+            </Grid>
+          </Reveal>
+          <Reveal delay={1} minH={{ base: "20rem", lg: "28rem" }}>
+            <iframe
+              className="map-frame"
+              title={t("visit.mapTitle")}
+              src={`https://www.google.com/maps?q=${latitude},${longitude}&z=16&output=embed`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              data-testid="visit-map"
+            />
+          </Reveal>
+        </Grid>
       </Container>
     </Box>
   );

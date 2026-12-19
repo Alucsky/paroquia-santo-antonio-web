@@ -113,12 +113,7 @@ export function HolyCard({
             </Box>
           ) : null}
           {eyebrow ? (
-            <Text
-              textStyle="eyebrow"
-              fontSize="2xs"
-              letterSpacing="0.2em"
-              color="brand.fg"
-            >
+            <Text textStyle="eyebrow" color="brand.fg">
               {eyebrow}
             </Text>
           ) : null}
