@@ -3,8 +3,8 @@ import { defineRecipe } from "@chakra-ui/react";
 export const buttonRecipe = defineRecipe({
   base: {
     fontWeight: "700",
-    borderRadius: "full",
-    letterSpacing: "-0.01em",
+    borderRadius: "sm",
+    letterSpacing: "0",
     transitionProperty: "background, color, box-shadow, transform",
     transitionDuration: "moderate",
     _active: { transform: "translateY(1px)" },

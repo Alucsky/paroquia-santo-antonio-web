@@ -2,7 +2,6 @@ import { Box, Button, Container, Grid, Stack, Text } from "@chakra-ui/react";
 import Image from "next/image";
 import NextLink from "next/link";
 import { useTranslation } from "next-i18next";
-import { LuArrowRight } from "react-icons/lu";
 import { BackgroundVideo } from "@/components/shared/background-video";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -98,7 +97,6 @@ export function PatronFeature() {
                 <Button asChild variant="light" size="lg">
                   <NextLink href={routes.saintAnthony}>
                     {t("patron.action")}
-                    <LuArrowRight aria-hidden="true" />
                   </NextLink>
                 </Button>
               </Box>

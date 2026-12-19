@@ -50,12 +50,7 @@ export function QuickActions() {
   const { t } = useTranslation("home");
 
   return (
-    <Box
-      as="section"
-      py={{ base: "16", md: "24" }}
-      bg="paper.subtle"
-      data-testid="quick-actions"
-    >
+    <Box as="section" py={{ base: "16", md: "24" }} data-testid="quick-actions">
       <Container maxW="page" px={{ base: "5", md: "8" }}>
         <Reveal>
           <SectionHeading
@@ -74,7 +69,6 @@ export function QuickActions() {
             <Reveal key={key} delay={index}>
               <HolyCard
                 index={index}
-                eyebrow={String(index + 1).padStart(2, "0")}
                 media={
                   <Image
                     src={image}
@@ -100,18 +94,17 @@ export function QuickActions() {
                 description={t(`quickActions.items.${key}.description`)}
                 footer={
                   <Text
-                    fontSize="xs"
-                    fontWeight="800"
-                    letterSpacing="0.16em"
-                    textTransform="uppercase"
+                    fontSize="sm"
+                    fontWeight="700"
                     color="brand.fg"
+                    textDecoration="underline"
+                    textUnderlineOffset="3px"
                   >
                     {t(
                       external
                         ? "quickActions.openWhatsapp"
                         : "quickActions.open",
-                    )}{" "}
-                    →
+                    )}
                   </Text>
                 }
                 data-testid="quick-actions-card"

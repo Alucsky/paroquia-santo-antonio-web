@@ -1,5 +1,5 @@
 import { defineConfig } from "@chakra-ui/react";
-import { gold, parchment, terracotta, umber } from "./color-palettes";
+import { gold, liturgy, parchment, terracotta, umber } from "./color-palettes";
 import { buttonRecipe } from "./recipes/button";
 
 const scale = (palette: Record<number, string>) =>
@@ -20,11 +20,12 @@ export const themeConfig = defineConfig({
         terracotta: scale(terracotta),
         gold: scale(gold),
         umber: scale(umber),
+        liturgy: scale(liturgy),
         parchment: { value: parchment },
       },
       fonts: {
-        heading: { value: "var(--font-fraunces), Georgia, serif" },
-        body: { value: "var(--font-manrope), system-ui, sans-serif" },
+        heading: { value: "var(--font-display), Georgia, serif" },
+        body: { value: "var(--font-text), system-ui, sans-serif" },
       },
       spacing: {
         "18": { value: "4.5rem" },
@@ -36,7 +37,7 @@ export const themeConfig = defineConfig({
         prose: { value: "42rem" },
       },
       radii: {
-        card: { value: "1.25rem" },
+        card: { value: "0.25rem" },
       },
     },
     semanticTokens: {
@@ -72,6 +73,11 @@ export const themeConfig = defineConfig({
           card: { value: "white" },
           holy: { value: "{colors.parchment}" },
         },
+        today: {
+          solid: { value: "{colors.liturgy.700}" },
+          fg: { value: "{colors.liturgy.800}" },
+          subtle: { value: "{colors.liturgy.100}" },
+        },
         frame: {
           gold: { value: "{colors.gold.500}" },
         },
@@ -84,19 +90,19 @@ export const themeConfig = defineConfig({
     textStyles: {
       eyebrow: {
         value: {
-          fontFamily: "body",
-          fontSize: "xs",
-          fontWeight: "800",
-          letterSpacing: "0.16em",
-          textTransform: "uppercase",
+          fontFamily: "heading",
+          fontStyle: "italic",
+          fontSize: "lg",
+          fontWeight: "500",
+          lineHeight: "1.2",
         },
       },
       display: {
         value: {
           fontFamily: "heading",
-          fontWeight: "600",
-          letterSpacing: "-0.03em",
-          lineHeight: "0.98",
+          fontWeight: "700",
+          letterSpacing: "-0.015em",
+          lineHeight: "1.02",
         },
       },
     },

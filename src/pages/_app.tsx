@@ -7,7 +7,7 @@ import type { ReactElement, ReactNode } from "react";
 import { Provider } from "@/components/ui/provider";
 import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
 import { SiteLayout } from "@/layouts/site-layout";
-import { fraunces, manrope } from "@/lib/fonts";
+import { displayFont, textFont } from "@/lib/fonts";
 
 export type GetLayout = (page: ReactElement) => ReactNode;
 
@@ -30,7 +30,7 @@ function App({ Component, pageProps }: AppPropsWithLayout) {
 
   return (
     <Provider>
-      <style>{`:root{--font-manrope:${manrope.style.fontFamily};--font-fraunces:${fraunces.style.fontFamily};}`}</style>
+      <style>{`:root{--font-text:${textFont.style.fontFamily};--font-display:${displayFont.style.fontFamily};}`}</style>
       {getLayout(<Component {...pageProps} />)}
     </Provider>
   );
