@@ -32,7 +32,7 @@ export function HomeHero() {
         <BackgroundVideo
           video={backgroundVideos.hero}
           priority
-          objectPosition="50% 40%"
+          objectPosition="58% 50%"
         />
         <Box position="absolute" inset="0" bg="rgba(22,17,13,0.62)" />
       </Box>

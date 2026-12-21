@@ -211,6 +211,7 @@ Contribuições são bem-vindas, desde correção de horário até melhoria de d
 | [docs/adr/](docs/adr/) | Decisões de arquitetura (ADRs) |
 | [docs/conventions/](docs/conventions/) | Convenções de código e de testes |
 | [docs/guia-de-conteudo.md](docs/guia-de-conteudo.md) | Como a paróquia atualiza o site |
+| [docs/onde-esta-tudo.md](docs/onde-esta-tudo.md) | Onde ficam o domínio, o DNS, o e-mail e a hospedagem, e como recuperar o acesso |
 | [docs/research/site-v1-inventario.md](docs/research/site-v1-inventario.md) | Levantamento do site atual da paróquia |
 
 ## Créditos das imagens
