@@ -22,10 +22,11 @@ function prefersLessData(): boolean {
   return (navigator as ConnectionAwareNavigator).connection?.saveData === true;
 }
 
-// Fills its positioned parent with a poster image and, when motion is welcome,
-// a muted looping video on top of it. The poster is the only thing in the
-// server HTML, so it is what the browser paints first. The video is attached
-// once the page has loaded and gone idle, and only near the viewport.
+// Fills its positioned parent with a photo. Without video files the photo
+// zooms slowly (CSS only, paused off screen and off with reduced motion). With
+// video files, a muted looping video is attached on top of the photo once the
+// page has loaded and gone idle, and only near the viewport. The photo is the
+// only thing in the server HTML, so it is what the browser paints first.
 export function BackgroundVideo({
   video,
   priority = false,
@@ -55,6 +56,7 @@ export function BackgroundVideo({
     return () => observer.disconnect();
   }, []);
 
+  const hasVideo = Boolean(video.mp4 || video.webm);
   const motionAllowed = !reducedMotion;
 
   useEffect(() => {
@@ -63,8 +65,8 @@ export function BackgroundVideo({
       setPlaying(false);
       return;
     }
-    if (pageIdle && inView && !prefersLessData()) setAttached(true);
-  }, [motionAllowed, pageIdle, inView]);
+    if (hasVideo && pageIdle && inView && !prefersLessData()) setAttached(true);
+  }, [hasVideo, motionAllowed, pageIdle, inView]);
 
   useEffect(() => {
     const element = videoRef.current;
@@ -85,6 +87,8 @@ export function BackgroundVideo({
       inset="0"
       overflow="hidden"
       data-testid="background-video"
+      data-zoom={hasVideo ? "false" : "true"}
+      data-in-view={inView ? "true" : "false"}
       {...rest}
     >
       <Image
@@ -93,6 +97,7 @@ export function BackgroundVideo({
         fill
         priority={priority}
         sizes={sizes}
+        className="background-photo"
         style={{ objectFit: "cover", objectPosition }}
       />
       {attached ? (
@@ -111,8 +116,8 @@ export function BackgroundVideo({
           disablePictureInPicture
           onPlaying={() => setPlaying(true)}
         >
-          <source src={video.webm} type="video/webm" />
-          <source src={video.mp4} type="video/mp4" />
+          {video.webm ? <source src={video.webm} type="video/webm" /> : null}
+          {video.mp4 ? <source src={video.mp4} type="video/mp4" /> : null}
         </video>
       ) : null}
     </Box>

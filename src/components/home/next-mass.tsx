@@ -53,7 +53,7 @@ export function NextMass() {
       >
         {next ? (
           <>
-            {day},{" "}
+            <span>{day},</span>{" "}
             <span>
               {t("upcoming.at")}{" "}
               {formatSpokenTime(next.celebration.time, intlLocale)}

@@ -1,59 +1,62 @@
-// Background videos of the site. To swap a video, replace the files in
-// public/videos/ (same names) or point the entry below to the new files.
-// Each entry needs an mp4 (H.264), a webm and a poster image. The poster is
-// what loads first and what people with reduced motion see instead of the
-// video, so it should be a frame of the same footage.
+// Backgrounds of the home sections. Today each one is a photo of the Matriz
+// with a slow zoom. To use a video later, put the files in public/videos/ and
+// add `mp4` (H.264) and `webm` to the entry: the photo then becomes the
+// poster, which is what loads first and what people with reduced motion see.
 //
-// Sources and licenses of the current test footage: docs/videos.md
+//   hero: {
+//     mp4: "/videos/hero.mp4",
+//     webm: "/videos/hero.webm",
+//     poster: "/images/church/facade-banner-1.jpg",
+//     ...
+//   }
+//
+// Target for a video: 1280x720, no audio, 8 to 12 seconds, up to 3 MB a file.
 
 export type VideoAlt = { pt: string; en: string; es: string };
 
 export type BackgroundVideo = {
-  mp4: string;
-  webm: string;
+  mp4?: string;
+  webm?: string;
   poster: string;
   posterWidth: number;
   posterHeight: number;
   alt: VideoAlt;
 };
 
-export const backgroundVideos = {
+export const backgroundVideos: Record<
+  "hero" | "patron" | "visit",
+  BackgroundVideo
+> = {
   hero: {
-    mp4: "/videos/hero.mp4",
-    webm: "/videos/hero.webm",
-    poster: "/videos/hero-poster.jpg",
-    posterWidth: 1280,
-    posterHeight: 720,
+    poster: "/images/church/facade-banner-1.jpg",
+    posterWidth: 1400,
+    posterHeight: 500,
     alt: {
-      pt: "Vista aérea da torre de uma igreja entre árvores",
-      en: "Aerial view of a church tower among trees",
-      es: "Vista aérea de la torre de una iglesia entre árboles",
+      pt: "Igreja Matriz de Dois Vizinhos vista de cima, com o telhado vermelho e a escadaria",
+      en: "The main church of Dois Vizinhos seen from above, with its red roof and the steps",
+      es: "La iglesia Matriz de Dois Vizinhos vista desde arriba, con el techo rojo y la escalinata",
     },
   },
   patron: {
-    mp4: "/videos/patron.mp4",
-    webm: "/videos/patron.webm",
-    poster: "/videos/patron-poster.jpg",
-    posterWidth: 1280,
-    posterHeight: 720,
+    poster: "/images/church/interior-nave.jpg",
+    posterWidth: 614,
+    posterHeight: 768,
     alt: {
-      pt: "Capela branca vista de cima, entre plantações",
-      en: "White chapel seen from above, among fields",
-      es: "Capilla blanca vista desde arriba, entre cultivos",
+      pt: "Nave da Igreja Matriz durante uma celebração, com a cruz ao fundo",
+      en: "Nave of the main church during a celebration, with the cross at the back",
+      es: "Nave de la iglesia Matriz durante una celebración, con la cruz al fondo",
     },
   },
   visit: {
-    mp4: "/videos/visit.mp4",
-    webm: "/videos/visit.webm",
-    poster: "/videos/visit-poster.jpg",
-    posterWidth: 1280,
-    posterHeight: 720,
+    poster: "/images/church/facade-banner-2.jpg",
+    posterWidth: 1400,
+    posterHeight: 500,
     alt: {
-      pt: "Vista aérea de uma igreja no meio da cidade",
-      en: "Aerial view of a church in the middle of a town",
-      es: "Vista aérea de una iglesia en medio de la ciudad",
+      pt: "Fachada da Igreja Matriz com a torre e a imagem de Santo Antônio",
+      en: "Front of the main church with the tower and the statue of Saint Anthony",
+      es: "Fachada de la iglesia Matriz con la torre y la imagen de San Antonio",
     },
   },
-} as const satisfies Record<string, BackgroundVideo>;
+};
 
 export type BackgroundVideoKey = keyof typeof backgroundVideos;
